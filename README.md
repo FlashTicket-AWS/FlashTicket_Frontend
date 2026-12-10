@@ -4,21 +4,31 @@ FlashTicket is an event ticketing platform being developed for a student AWS wor
 
 ## Current status
 
-**Under Development — FE-01 frontend foundation.** Implemented: a React welcome screen, responsive global styles, feature and shared-module directories, environment template, and working Vite/ESLint configuration. Business features and AWS integrations are not implemented. The `docs/`, `infra/`, and `realtime/` directories are placeholders; this repository does not currently provision AWS resources.
+**Under Development.**
+
+- **FE-01: Completed.** React welcome screen, responsive global styles, feature and shared-module directories, environment template, and working Vite/ESLint configuration.
+- **FE-02: Cognito infrastructure configured.** Manually configured through AWS Console; registration, email verification, and Hosted UI login success are developer-reported. Setup is documented in [Amazon Cognito setup](docs/cognito-setup.md).
+- **FE-03: Pending.** React authentication integration is not implemented.
+
+Business features are not implemented. The `infra/` and `realtime/` directories remain placeholders; this repository does not currently provision AWS resources.
+
+## Authentication
+
+Amazon Cognito configuration, local environment instructions, and manual test procedures are recorded in [Amazon Cognito setup (FE-02)](docs/cognito-setup.md). The React application has no Login/Register UI or Cognito SDK integration yet. Hosted UI testing does not yet validate React SRP integration or JWT handling. Codex has not independently tested the AWS configuration or Hosted UI flows.
 
 ## Technology stack
 
 - Implemented frontend tooling: React, JavaScript/JSX, ES modules, Vite, ESLint, and npm.
 - Planned realtime runtime: AWS Lambda with Node.js, maintained under `realtime/` in future tasks.
 - Planned backend services: C# .NET, maintained in the separate backend repository.
-- Planned AWS region: Asia Pacific (Singapore), `ap-southeast-1`.
+- AWS region: Asia Pacific (Singapore), `ap-southeast-1`.
 
 ## Planned AWS architecture
 
-These services describe the intended architecture, not deployed infrastructure:
+The architecture below is planned except for the manually configured Cognito setup reported by the developer:
 
 - Amazon S3 hosts the built frontend; Amazon CloudFront distributes it over HTTPS.
-- Amazon Cognito handles user authentication.
+- Amazon Cognito is configured for authentication; React integration is pending.
 - Amazon API Gateway exposes seat and order APIs backed by serverless C# .NET services.
 - API Gateway WebSocket and Node.js Lambda functions deliver seat availability updates.
 - Amazon DynamoDB stores booking data; backend conditional writes are intended to prevent duplicate seat bookings. Frontend state alone cannot guarantee seat uniqueness.
@@ -29,7 +39,8 @@ These services describe the intended architecture, not deployed infrastructure:
 
 ```text
 FlashTicket_Frontend/
-|-- docs/                         # Project documentation (placeholder)
+|-- docs/                         # Project documentation
+|   `-- cognito-setup.md           # FE-02 configuration and manual tests
 |-- infra/                        # Future infrastructure definitions
 |-- realtime/                     # Future WebSocket Lambda functions
 |-- web/
@@ -108,13 +119,13 @@ The template `web/.env.example` contains:
 | Variable | Intended use |
 | --- | --- |
 | `VITE_AWS_REGION` | AWS region; defaults in the template to `ap-southeast-1` |
-| `VITE_COGNITO_USER_POOL_ID` | Future Cognito user pool identifier |
-| `VITE_COGNITO_CLIENT_ID` | Future public Cognito application client identifier |
+| `VITE_COGNITO_USER_POOL_ID` | Configured Cognito user pool identifier (set locally) |
+| `VITE_COGNITO_CLIENT_ID` | Configured public Cognito application client identifier (set locally) |
 | `VITE_SEAT_API_URL` | Future seat API base URL |
 | `VITE_ORDER_API_URL` | Future order API base URL |
 | `VITE_WEBSOCKET_URL` | Future API Gateway WebSocket URL |
 
-Leave integration values empty until those services are available. The application does not read these variables yet. Restart Vite after changing local environment files. Vite embeds `VITE_` variables in browser code: never put AWS credentials, client secrets, access tokens, or private keys in them. Local environment files are ignored; `.env.example` is versioned.
+Follow the [Cognito environment instructions](docs/cognito-setup.md#local-environment-configuration) to set the region and Cognito identifiers locally. Leave API and WebSocket values empty until those services are available. The application does not read these variables yet. Restart Vite after changing local environment files. Vite embeds `VITE_` variables in browser code: never put AWS credentials, client secrets, access tokens, or private keys in them. Local environment files are ignored; `.env.example` is versioned.
 
 ## Git workflow
 
