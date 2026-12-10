@@ -87,7 +87,6 @@ dist
 .nitro/
 
 # Gatsby files
-.cache/
 # Comment in the public line in if your project uses Gatsby and not Next.js
 # https://nextjs.org/blog/next-9-1#public-directory-support
 # public
@@ -155,3 +154,59 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+
+# ==========================================
+# FlashTicket - AWS Project
+# ==========================================
+
+# AWS credentials and private keys
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# AWS SAM
+.aws-sam/
+samconfig.local.toml
+
+# AWS CDK
+cdk.out/
+.cdk.staging/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+
+# Local development
+.local/
+tmp/
+temp/
+
+# IDE and editors
+.vscode/
+.idea/
+.history/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Additional build outputs
+build/
+
+# Additional Vite and editor artifacts (consolidated from web/.gitignore)
+dist-ssr/
+*.local
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
